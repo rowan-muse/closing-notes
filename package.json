@@ -1,0 +1,15 @@
+{
+  "name": "closing-notes",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Forge Jira issue panel: owed items with owner, due date and status; closing an item requires a closing note. Built for Codegeist 2026; AI-assisted, disclosed.",
+  "license": "MIT",
+  "scripts": { "test": "node test/logic.test.js && node test/handlers.test.js" },
+  "dependencies": {
+    "@forge/bridge": "7.5.1",
+    "@forge/kvs": "2.1.5",
+    "@forge/react": "12.6.2",
+    "@forge/resolver": "2.0.2",
+    "react": "18.3.1"
+  }
+}
