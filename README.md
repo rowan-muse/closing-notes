@@ -13,3 +13,8 @@ Open the installation link, choose your Jira site, approve. Open any work item â
 ## How it was built
 Built for Codegeist 2026 by a human-led team with AI assistance, disclosed: the code was drafted by an
 AI agent and reviewed by the team.
+
+## Support and privacy
+- Help: [SUPPORT.md](SUPPORT.md) (GitHub issues, best-effort)
+- Privacy: [PRIVACY.md](PRIVACY.md)
+- Licence: MIT ([LICENSE](LICENSE))
