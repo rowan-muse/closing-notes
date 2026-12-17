@@ -17,6 +17,9 @@ const App = () => {
   const [busy, setBusy] = useState(false);
   const [draft, setDraft] = useState(emptyDraft);
   const [closing, setClosing] = useState(null); // { id, outcome, note }
+  // The DatePicker is left uncontrolled while empty: passing value="" made the UI Kit host show a
+  // bogus default date (2/18/1993, seen live 2026-12-17). Remount via key to clear it after Add.
+  const [pickerKey, setPickerKey] = useState(0);
 
   const run = async (fn, payload) => {
     setError(null);
@@ -103,10 +106,11 @@ const App = () => {
       <Label labelFor="owner">Owner</Label>
       <Textfield id="owner" value={draft.owner} isRequired isDisabled={busy} onChange={e => setDraft({ ...draft, owner: e.target.value })} />
       <Label labelFor="due">Due</Label>
-      <DatePicker id="due" value={draft.due} isDisabled={busy} onChange={v => setDraft({ ...draft, due: v })} />
+      <DatePicker key={`due-${pickerKey}`} id="due" {...(draft.due ? { value: draft.due } : {})} placeholder="Pick a due date"
+        isDisabled={busy} onChange={v => setDraft(d => ({ ...d, due: v || '' }))} />
       {draftIssue && (draft.what || draft.owner || draft.due) && <Text>{draftIssue}</Text>}
       <Button appearance="primary" isDisabled={busy || !!draftIssue || atLimit}
-        onClick={async () => { if (await run('add', draft)) setDraft(emptyDraft); }}>Add</Button>
+        onClick={async () => { if (await run('add', draft)) { setDraft(emptyDraft); setPickerKey(k => k + 1); } }}>Add</Button>
 
       {closed.length > 0 && <Heading as="h4">Closed, with notes</Heading>}
       {closed.map(i => (
