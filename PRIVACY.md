@@ -34,7 +34,7 @@ Data stays while the app is installed. Items can be added and closed, but closin
 When the app is uninstalled, Atlassian's Forge platform soft-deletes the app's stored data for that site and then
 destroys it under Atlassian's retention policy (currently 28 days, per Atlassian's
 [Forge data lifecycle documentation](https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/)).
-A reinstall starts empty.
+A reinstall does not restore the data automatically; it starts empty unless the site administrator asks Atlassian to recover it under the eligible recovery process (request within 21 days of uninstall, while storage is retained for 28 days — see the [Forge data lifecycle documentation](https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/)).
 
 ## Your rights and contact
 Because the developer holds no copy of your data, requests to access, correct or delete data should go to your
